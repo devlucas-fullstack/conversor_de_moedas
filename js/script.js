@@ -34,6 +34,27 @@ form.addEventListener("submit", (e) => {
 
 // função de conversão
 function convert(amount, price, symbol) {
-  const converted = amount * price;
-  console.log(converted, symbol);
+  try {
+    // saída
+    const footer = document.querySelector("footer");
+    footer.classList.add("show-result");
+    const span = document.querySelector("#description");
+    const result = document.querySelector("#result");
+
+    const converted = amount * price;
+    span.textContent = `${symbol} = ${formatBRL(price)}`;
+    result.textContent = `${formatBRL(converted)}`;
+  } catch (error) {
+    footer.classList.remove("show-result");
+    alert("Erro, tente novamente mais tarde!");
+    console.log(error);
+  }
+}
+
+// função de formatação para real
+function formatBRL(value) {
+  return Number(value).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  });
 }
