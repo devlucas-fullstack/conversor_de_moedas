@@ -6,5 +6,10 @@ const currency = document.querySelector("#currency");
 form.addEventListener("submit", (e) => {
   e.preventDefault();
 
-  console.log(amount.value, currency.value);
+  // validando input
+  const regex = /\D/g;
+
+  if (regex.test(amount.value)) {
+    alert("Digite apenas números no campo de valor!");
+  }
 });
